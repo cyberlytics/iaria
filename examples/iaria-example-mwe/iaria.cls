@@ -1,4 +1,4 @@
-%# Copyright (c) 2023-2024 Christoph P. Neumann
+%# Copyright (c) 2023-2025 Christoph P. Neumann
 
 % !TeX spellcheck = en-US
 % LTeX: language=en-US
@@ -30,7 +30,7 @@
 
 \NeedsTeXFormat{LaTeX2e}
 
-\ProvidesClass{iaria}[2024/10/24 unofficial IARIA conference template v0.5]
+\ProvidesClass{iaria}[2025/01/16 unofficial IARIA conference template v0.6]
 
 % Define marker counter for options (counter are global in latex):
 \newcounter{iaria@subfigtracker}
@@ -119,6 +119,9 @@
 \let\blx@rerun@biber\relax
 \makeatother
 
+% When using multiple citation keys in the same \cite command, change "[1], [5], [7]" to IARIA-required "[1][5][7]":
+\renewcommand*{\multicitedelim}{}
+
 \renewcommand*{\bibfont}{\small}
 
 % Diferring from IEEE, IARIA requires, for ONLINE entries,
@@ -198,6 +201,13 @@
   {}
 \makeatother
 
+% using caption package does provide compatibility with babel package that intervenes in the tablename
+\RequirePackage{caption}
+% IARIA requires table caption to be (top-positioned) centered with upper case label and small caps 
+\captionsetup[table]{name=TABLE,labelsep=period,justification=centering,textfont={footnotesize, sc},labelfont=footnotesize}
+% IARIA requires figure caption to be (bottom-positioned) centered 
+\captionsetup[figure]{font={footnotesize,rm},justification=centering,labelsep=period}
+
 % IARIA subfigure captions require parentheses and footnotesize:
 \ifnum\value{iaria@subfigtracker}=1
   \typeout{iaria class: load subfig package (use subfloat command).}
@@ -206,6 +216,7 @@
 \ifnum\value{iaria@subcaptiontracker}=1
   \typeout{iaria class: load subcaption package (use subfigure command).}
   \RequirePackage{subcaption}
+  % IARIA requires subfigure caption to number them with parentheses around latin chars (like "(a)" and "(b)")
   \captionsetup[subfigure]{labelformat=parens,font=footnotesize}
 \fi
 
