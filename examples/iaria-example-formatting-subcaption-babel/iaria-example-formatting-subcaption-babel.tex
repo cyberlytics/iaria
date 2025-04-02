@@ -2,21 +2,31 @@
 \documentclass[conference,pbalance,subcaption]{iaria}
 \pdfoutput=1 % pdflatex hint for arxiv.org (within first 5 lines)
 
+% BEWARE: iaria.cls requires this TeX stack: pdflatex/biblatex/biber!
+% (In case of other TeX stacks, please use iaria-lite.cls)
+
+% !TeX spellcheck = en-US
+% LTeX: language=en-US
+% !TeX encoding = utf8
+% !TeX program = pdflatex
+% !BIB program = biblatex / biber
+
 % en-US  = [english]/[american]/[USenglish] <DEFAULT>
 \usepackage[babel=true,english=american]{csquotes}
 \usepackage[english]{babel} % en-US
-% IARIA requires uppercase TABLE, and babel intervenes in the tablename
-%\addto\captionsenglish{\renewcommand\tablename{TABLE}}
 % en-UK  =           [british] /[UKenglish] <OXFORD>
 %\usepackage[babel=true,english=british]{csquotes}
 %\usepackage[british]{babel} % en-UK
-%% IARIA requires uppercase TABLE, and babel intervenes in the tablename
-%\addto\captionsbritish{\renewcommand\tablename{TABLE}}
 
 \usepackage[alwaysadjust]{paralist}
 
 % Class iaria.cls loads biblatex / biber with predefined options
 \addbibresource{embedded.bib}
+
+% You (as an author) can still influence biblatex options:
+\ExecuteBibliographyOptions{
+    url=false, % this has no implications to entry type ONLINE.
+}
 
 \usepackage[
   babel=true, % Enable language-specific kerning. Take language-settings from the languge of the current document (see Section 6 of microtype.pdf)
@@ -29,32 +39,49 @@
 
 \usepackage{fontawesome} % i.a., \faWarning{}
 \usepackage{relsize}     % i.a., \textsmaller{...}
+\usepackage{xurl}        % allow URL breaks at any alphanumerical character
 
 \begin{filecontents}[overwrite]{embedded.bib}
 @online{ieee2015howto,
     author = {Michael Shell},
     title = {How to Use the {IEEEtran} \LaTeX\ Class},
     url = {http://mirrors.ctan.org/macros/latex/contrib/IEEEtran/IEEEtran_HOWTO.pdf},
-    year = {2015}
+    year = {2015},
+    urldate = {2025-03-10}
 }
 @online{ieee2018formattingrules,
     author = {{IEEE}},
     title = {Conference Template and Formatting Specifications},
     url = {https://www.ieee.org/content/dam/ieee-org/ieee/web/org/conferences/Conference-template-A4.doc},
-    year = {2018}
+    year = {2018},
+    urldate={2025-03-10}
 }
 @online{iaria2014formattingrules,
     author = {{IARIA}},
     title = {Formatting Rules},
     url = {http://www.iaria.org/formatting.doc},
-    year = {2014}
+    year = {2014},
+    urldate={2025-03-10}
 }
 @online{iaria2009editorialrules,
     _author = {Cosmin Dini},
     author = {{IARIA}},
     title = {Editorial Rules},
     url = {https://www.iaria.org/editorialrules.html},
-    year = {2009}
+    year = {2009},
+    urldate={2025-03-10}
+}
+@online{languagetool,
+    author = {{LanguageTooler GmbH}},
+    title  = {{LangueTool}},
+    url    = {https://languagetool.org/overleaf},
+    urldate={2025-03-10}
+}
+@online{overleaf,
+    author = {{Digital Science UK Limited}},
+    title  = {{Overleaf}},
+    url    = {https://www.overleaf.com},
+    urldate={2025-03-10}
 }
 @article{eason1955certain,
     title={On certain integrals of Lipschitz-Hankel type involving products of {Bessel} functions},
@@ -353,9 +380,10 @@ For papers published in translation journals, please give the English citation f
 % ======== References =========
 \vfill % To end last page and thus get bibliography "behind" subfigure example, only this allows pbalance to level columns at the last page correctly (but no other balance-package can handle this situation better than pbalance, either). % However, pbalance ist not compatible with arxiv.
 \begingroup
-\sloppy
+%\sloppy
 \printbibliography
-\endgroup 
+%\fussy
+\endgroup
 
 \end{document}
 

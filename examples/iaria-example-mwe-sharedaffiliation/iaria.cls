@@ -30,7 +30,7 @@
 
 \NeedsTeXFormat{LaTeX2e}
 
-\ProvidesClass{iaria}[2025/01/16 unofficial IARIA conference template v0.6]
+\ProvidesClass{iaria}[2025/03/30 IARIA template v0.7]
 
 % Define marker counter for options (counter are global in latex):
 \newcounter{iaria@subfigtracker}
@@ -84,7 +84,8 @@
 % inputenc must be loaded before biblatex
 \RequirePackage[utf8]{inputenc}
 
-% https://tex.stackexchange.com/questions/664/why-should-i-use-RequirePackaget1fontenc
+% https://tex.stackexchange.com/questions/664
+% /why-should-i-use-RequirePackaget1fontenc
 % Has to be loaded AFTER any font packages.
 % See https://tex.stackexchange.com/a/2869/9075.
 \RequirePackage[T1]{fontenc}
@@ -97,32 +98,50 @@
 \RequirePackage{hyperref}
 \hypersetup{hidelinks,unicode}
 
-% Diferring from IEEE, IARIA requires 
-% in bibliography: 6+ authors as first author et al.
-% in \citeauthor: any case of et al. with just first author et al.
+% For cite compression: activated by citestyle, which
+% must be given at package load time, and is NOT supported
+% later on by \ExecuteBibliographyOptions
 \RequirePackage[
-  defernumbers=true,
   style=ieee,
-  backend=biber,
-  url=false,
+  citestyle=numeric-comp, % by default, activate cite compression
+  backend=biber
+]{biblatex}
+% TODO: numeric-comp results in "[7-9]" but IARIA would prefer IEEE-style cite compression "[7]-[9]", which could be accomplished with ieee-comp instead of numeric-comp. However, ieee-comp is NOT available on overleaf :-(
+
+% Diferring from IEEE, IARIA requires 
+%   in bibliography: 6+ authors as first author et al.
+%   in \citeauthor: any case of et al. with just first author et al.
+% as preamble options of biblatex that may be given after load-time:
+\ExecuteBibliographyOptions{
+  defernumbers=true,
   hyperref,
   maxnames=5,
   minnames=1,
   maxcitenames=2,
   mincitenames=1
-]{biblatex}
+}
 
 % Due to applied option defernumbers=true:
 % Prevent citations in the references are being numbered as '0' in ArXiv
-% https://tex.stackexchange.com/questions/463556/all-the-citations-in-the-references-are-being-numbered-as-0-in-arxiv-while-upl
+% https://tex.stackexchange.com/questions/463556
+% /all-the-citations-in-the-references-are-being-numbered-as-0-in-arxiv-while-upl
 \makeatletter
 \let\blx@rerun@biber\relax
 \makeatother
 
-% When using multiple citation keys in the same \cite command, change "[1], [5], [7]" to IARIA-required "[1][5][7]":
+% When using multiple citation keys in the same \cite command,
+% change IEEEtran "[1], [5], [7]" to IARIA-required "[1][5][7]":
 \renewcommand*{\multicitedelim}{}
 
 \renewcommand*{\bibfont}{\small}
+
+% Zotero generates wrong language fields with wrong "en"
+% instead of correct "english" option, thus, despite
+% default biblatex clearlang, the "en" will incorrectly
+% be printed out, even in english papers.
+% Make "en" equivalent to "english" and/or its derivatives:
+\DeclareRedundantLanguages{en}{english,american,british,
+  canadian,australian,newzealand,USenglish,UKenglish}
 
 % Diferring from IEEE, IARIA requires, for ONLINE entries,
 % no point but a comma between author and title:
@@ -191,7 +210,8 @@
     \crcr}
 \makeatother
 
-% IARIA requires to bring the table caption in the same line of "Table I"
+% IARIA requires to bring the table caption
+% in the same line as label "TABLE I"
 \usepackage{etoolbox}
 \makeatletter
 \patchcmd{\@makecaption}
@@ -201,12 +221,37 @@
   {}
 \makeatother
 
-% using caption package does provide compatibility with babel package that intervenes in the tablename
+% caption is compatible with babel that intervenes with tablename
 \RequirePackage{caption}
-% IARIA requires table caption to be (top-positioned) centered with upper case label and small caps 
-\captionsetup[table]{name=TABLE,labelsep=period,justification=centering,textfont={footnotesize, sc},labelfont=footnotesize}
-% IARIA requires figure caption to be (bottom-positioned) centered 
-\captionsetup[figure]{font={footnotesize,rm},justification=centering,labelsep=period}
+% IARIA requires table caption to be
+% above, centered, with upper case label ('TABLE'), and small caps text.
+% (note that the caption package is only controlling the look & feel of the captions,
+%  it does not control the placement of the captions.)
+\captionsetup[table]{
+  style=base,
+  name=TABLE,
+  position=auto, % position option is NOT about forcing the label above/below, but ONLY about spacing!
+  justification=centering,
+  labelsep=period,
+  textfont={footnotesize, sc},
+  labelfont=footnotesize}
+% IARIA requires figure caption to be
+% below and centered 
+\captionsetup[figure]{
+  style=base,
+  position=auto, % position option is NOT about forcing the label above/below, but ONLY about spacing!
+  justification=centering,
+  labelsep=period,
+  font={footnotesize,rm}}
+% For controlling the placement of the captions
+% (table: top | figure: bottom), the package caption
+% recommends to use package floatrow:
+% (Without foatrom, the positioning is determined by
+%  the textual (!) position of command \label in relation to
+%  includegraphics/begin-tabular; a well-known latex aspect.)
+\RequirePackage{floatrow}
+\floatsetup[table]{capposition=top,captionskip=5pt}
+\floatsetup[figure]{capposition=bottom,captionskip=8pt}
 
 % IARIA subfigure captions require parentheses and footnotesize:
 \ifnum\value{iaria@subfigtracker}=1
@@ -216,7 +261,8 @@
 \ifnum\value{iaria@subcaptiontracker}=1
   \typeout{iaria class: load subcaption package (use subfigure command).}
   \RequirePackage{subcaption}
-  % IARIA requires subfigure caption to number them with parentheses around latin chars (like "(a)" and "(b)")
+  % IARIA requires subfigure caption to number them with
+  % parentheses around latin chars (like "(a)" and "(b)")
   \captionsetup[subfigure]{labelformat=parens,font=footnotesize}
 \fi
 
@@ -239,7 +285,8 @@
 % Packages with recommendation to load them last:
 
 % Allows to hyphenate a word that contains a dash:
-% https://stackoverflow.com/questions/2193307/how-do-i-get-latex-to-hyphenate-a-word-that-contains-a-dash
+% https://stackoverflow.com/questions/2193307
+% /how-do-i-get-latex-to-hyphenate-a-word-that-contains-a-dash
 % Use \-/ for a breakable dash that does not prevent the
 % remainer of the word to be hyphenated.
 \RequirePackage[shortcuts]{extdash}
