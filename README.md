@@ -6,6 +6,8 @@ This repository hosts the source code for the [CTAN](https://ctan.org/) package 
 
 This package contains templates for the creation of documents for IARIA publications (International Academy, Research, and Industry Association) and implements the specifications for the IARIA citation style.
 
+The class option `double-blind` (aliases: `doubleblind`, `anonymous`) produces an anonymous review version and provides `\anonymize` for inline redaction.
+
 
 DISCLAIMER: This class is neither for XeLaTeX or LuaTeX nor for legacy bibtex or natbib.
 For these have a look at [CTAN](https://ctan.org/) package [IARIA-lite](https://ctan.org/pkg/iaria-lite).

@@ -30,7 +30,7 @@
 
 \NeedsTeXFormat{LaTeX2e}
 
-\ProvidesClass{iaria}[2026/11/17 IARIA template v0.10.0]
+\ProvidesClass{iaria}[2026/12/08 IARIA template v0.11.0]
 
 % Define marker counter for options (counter are global in latex):
 \newcounter{iaria@subfigtracker}
@@ -228,7 +228,7 @@
 
 % IARIA requires to bring the table caption
 % in the same line as label "TABLE I"
-\usepackage{etoolbox}
+\RequirePackage{etoolbox}
 \makeatletter
 \patchcmd{\@makecaption}
   {\\}

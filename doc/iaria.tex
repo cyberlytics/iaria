@@ -13,7 +13,7 @@
 \title{\textsf{iaria}\\
 An Unofficial IARIA LaTeX Class}
 \author{Christoph P.\ Neumann \texttt{$<$cyberpetaneuron@gmail.com$>$}}
-\date{Version 0.9.1}
+\date{Version 0.11.0}
 \maketitle
 \PrintChanges
 
@@ -94,6 +94,8 @@ supports the following options:
 \item |subcaption|   Loads subcaption package with IARIA style settings
 \item |flushend|     Activate flushend package (compatible with arXiv build process)
 \item |pbalance|     Activate pbalance package (incompatible with arXiv build process)
+\item |double-blind| Enable anonymous review\\
+      (aliases: |doubleblind|, |anonymous|)
 \end{itemize}
 
 BEWARE: Usually, you will/must provide IEEEtran option ``conference'' to the iaria package, both for IARIA conferences AND for IARIA journals! Because for IARIA, the formatting rules are the same for conferences and journals -- in contrast to IEEE. Its conference style is the base for IARIA formatting.
@@ -119,18 +121,42 @@ However, they are not compatible with each other and we can either load one or t
 Both require dedicated style settings to be compatible with IARIA formatting rules.
 Thus, the document class provides options to load them for you with correct settings.
 
+About anonymous review:
+The class option |double-blind| (aliases: |doubleblind| and |anonymous|)
+replaces the author block with an anonymous placeholder, suppresses
+thanks footnotes and running headers, and strips author-identifying
+PDF metadata. In the document body, use
+|\anonymize[replacement]{content}| to substitute sensitive content:
+in anonymous mode it prints the optional replacement (the default is
+``Omitted for double-blind review''), otherwise it prints the content.
+The same source therefore compiles to both the anonymous and the
+camera-ready version. Do not reintroduce identifying information
+through a manual author block when anonymous mode is enabled.
+
+The switch |\ifdoubleblind| is available for conditional content.
+Anonymization is not automatic for everything: bibliography entries, figures,
+URLs, self-citations, and acknowledgments remain the author's responsibility.
+Use |\anonymize| for such content or remove it from the anonymous version.
+
 In order, to configure table/figure captions correctly for IARIA requirements, the package caption is used.
 There would be other options to achieve this, however, the babel package is disruptive to the table label -- using package caption provides stability to the label configuration against babel intervention.
 There are minor downsides of using caption package:
 it results in a warning about unknown document class that cannot be suppressed, and if you do not use any tables or figures, caption package also results in a warning about ``unused captionsetup'' that cannot be suppressed, either.
 
-There is an open issue about cite compression. Currently, numeric-comp is used instead of ieee-comp. 
-This results in ``[7-9]'' for cite compression.
-IARIA would prefer IEEE-style cite compression ``[7]-[9]'', which could be accomplished with ieee-comp, however, ieee-comp is currently not available on Overleaf.
-Due to the significance of Overleaf to many authors, this has been a hard choice.
-The cite compression is activated for biblatex with option citestyle, which must be given at package load time, and is not supported later on by command ExecuteBibliographyOptions.
-Thus, you are bound to my chosen compromise.
-In case of doubt, you might consider to use my alternative package \texttt{iaria-lite}, which allows you to adjust your bib stack.
+About cite compression:
+The class uses the biblatex citestyle |ieee-comp|, which produces
+IEEE-style cite compression such as ``[7]-[9]''.
+This style requires a reasonably recent TeX Live (2025 or newer) and,
+on Overleaf, the corresponding TeX Live compiler setting.
+If you must use an older installation, fall back to |numeric-comp|,
+which produces ``[7-9]''. Adjust the multicitedelim and
+multiciterangedelim settings accordingly; the result is usually still
+accepted, but it is not the exact IARIA form.
+The cite compression is activated for biblatex with option citestyle,
+which must be given at package load time, and is not supported later on
+by command ExecuteBibliographyOptions.
+In case of doubt, you might consider using the alternative package
+\texttt{iaria-lite}, which allows you to adjust your bibliography stack.
 
 \section{Requirements}
 
@@ -141,6 +167,8 @@ which must be available under your installation.
 \item IEEEtran
 \item biblatex
 \item biblatex-ieee
+\item caption
+\item etoolbox
 \item extdash
 \item floatrow
 \item flushend

@@ -1,0 +1,275 @@
+\documentclass[conference,flushend,double-blind]{iaria} % Letter Size (8.5" x 11")
+% Double-blind mode anonymizes the author block, \thanks, running headers,
+% and PDF metadata. Synonyms: double-blind, doubleblind, anonymous.
+\pdfoutput=1 % pdflatex hint for arxiv.org (within first 5 lines)
+
+% For: IARIA Cloud Computing
+% 1) Standard: 6 pages IEEE/IARIA, including the references
+% 2) Paid option: up to 10 pages [SPECIAL TRACK: no extra costs for extra pages]
+
+% For: IARIA Journal
+% https://www.iariajournals.org/index.html#rules
+% 1) Minimum 10 pages
+% 2) Maximum 25 pages
+% 3) The new paper must have at least 30-40% new content
+
+% -------- cpn-commons --------
+\usepackage[babel=true,english=american]{csquotes}
+\usepackage[USenglish]{babel}
+\usepackage[alwaysadjust]{paralist}
+\usepackage[
+  babel=true, % Enable language-specific kerning
+  expansion=alltext,
+  protrusion=alltext-nott, % Ensure no changes at the edge of the listing.
+  nopatch=eqnum, % fix unable to apply patch eqnum
+  final % Always enable microtype, even if in draft mode.
+        % This helps finding bad boxes quickly. In the standard
+        % configuration, this template is always in the final mode, so
+        % this option only makes a difference if "pros" use the draft mode.
+]{microtype}
+\usepackage{upquote}
+\usepackage[zerostyle=b,scaled=.9]{newtxtt}
+\DisableLigatures{encoding = T1, family = tt* }
+% -------- /cpn-commons --------
+% -------- cpn-ext ---------
+\usepackage[shortcuts]{extdash} % Use \-/ for a breakable dash that does not prevent the remainer of the word to be hyphenated
+\usepackage{relsize} % allows for \textsmaller{..}
+\newcommand{\eg}{e.g.,\ }
+\newcommand{\ie}{i.e.,\ }
+\usepackage{fontawesome} % i.a., \faWarning{}
+\usepackage{lipsum}      % for blindtext
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb,amsfonts} % must be loaded before cleveref
+\usepackage[capitalise,nameinlink,noabbrev]{cleveref}
+\usepackage{stfloats} % floats in a twocolumn document with [t] and/or [b]
+\fnbelowfloat % Put footnotes below floats
+% Twitter/X = $\mathbb{X}$
+\usepackage[bb=boondox,bbscaled=.95,cal=boondoxo]{mathalpha}
+% Enable nice TODO comments
+\usepackage[colorinlistoftodos,prependcaption,textsize=tiny]{todonotes}
+\newcommand{\TODO}[1]{\todo[linecolor=red,backgroundcolor=red!25,bordercolor=red]{#1}}
+% -------- /cpn-ext --------
+
+% Class iaria.cls loads biblatex / biber with predefined options
+%\addbibresource{bibliography.bib}
+\addbibresource{cpn_all_all.bib}
+\addbibresource{cpn_supervised_all.bib}
+
+\addbibresource{embedded.bib}
+\begin{filecontents}[overwrite]{embedded.bib}
+@online{ieee2015howto,
+	author = {Michael Shell},
+	title = {How to Use the {IEEEtran} \LaTeX\ Class},
+	url = {http://mirrors.ctan.org/macros/latex/contrib/IEEEtran/IEEEtran_HOWTO.pdf},
+	year = {2015},
+	urldate = {2025-03-10}
+}
+@online{ieee2018formattingrules,
+	author = {{IEEE}},
+	title = {Conference Template and Formatting Specifications},
+	url = {https://www.ieee.org/content/dam/ieee-org/ieee/web/org/conferences/Conference-template-A4.doc},
+	year = {2018},
+	urldate={2025-03-10}
+}
+@online{iaria2014formattingrules,
+	author = {{IARIA}},
+	title = {Formatting Rules},
+	url = {http://www.iaria.org/formatting.doc},
+	year = {2014},
+	urldate={2025-03-10}
+}
+@online{iaria2009editorialrules,
+	_author = {Cosmin Dini},
+	author = {{IARIA}},
+	title = {Editorial Rules},
+	url = {https://www.iaria.org/editorialrules.html},
+	year = {2009},
+	urldate={2025-03-10}
+}
+@online{languagetool,
+	author = {{LanguageTooler GmbH}},
+	title  = {{LangueTool}},
+	url    = {https://languagetool.org/overleaf},
+	urldate={2025-03-10}
+}
+@online{overleaf,
+	author = {{Digital Science UK Limited}},
+	title  = {{Overleaf}},
+	url    = {https://www.overleaf.com},
+	urldate={2025-03-10}
+}
+@online{elsevier-imrad,
+	author = {Angel Borja},
+	title  = {11 steps to structuring a science paper editors will take seriously},
+	url    = {https://www.elsevier.com/connect/11-steps-to-structuring-a-science-paper-editors-will-take-seriously},
+	year   = 2011,
+	urldate={2025-03-10}
+}
+\end{filecontents}
+
+
+\begin{filecontents*}[overwrite]{selfref.bib}
+@INPROCEEDINGS{selfref,
+  title={{.}},
+  author={. and .},
+  booktitle={Proc of the XXth International Conference on Cloud Computing, GRIDs, and Virtualization (Cloud Computing 20YY)},
+  _organization={International Academy, Research, and Industry Association (IARIA)},
+  address = {City, Country},
+  month=apr,
+  year={20YY},
+  pubstate={forthcoming},
+  _pages = {00--00},
+  _doi = {},
+  _url = {https://www.thinkmind.org/index.php?view=article&articleid=cloud_computing_2025______________},
+  _issn = {2308\-/4294},
+}
+\end{filecontents*}
+\addbibresource{selfref.bib}
+\DeclareBibliographyCategory{selfref}
+\addtocategory{selfref}{selfref}
+
+\ExecuteBibliographyOptions{
+    url=false, % this has no implications to entry type ONLINE.
+}
+
+% OPTIONAL: xurl
+%\usepackage{xurl} % allows URLs to break on all alphanumerical chars
+
+% OPTIONAL: recommended settings to prevent some overfull and underfull hboxes
+\tolerance 1414
+\hbadness 1414
+\vbadness=\maxdimen
+\emergencystretch 1.5em
+\hfuzz 0.3pt
+\hfuzz=20pt
+\vfuzz=20pt
+\clubpenalty=10000            % Schusterjungen (allein am Ende der Seite oder Spalte stehende Zeile) 
+\widowpenalty=10000           % Hurenkinder (allein auf neuer Seite stehende letzte Zeile)
+\displaywidowpenalty=10000    % (auch nach Formeln) vermeiden.
+
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+
+\usepackage[nolist]{acronym} % ,smaller
+
+\begin{acronym}
+\acro{aws}[AWS]{Amazon Web Services}
+\acro{llm}[LLM]{Large Language Model}
+\acro{rdf}[RDF]{Resource Description Framework}
+% Without formal acronym on these:
+% HTTP
+% REST
+\end{acronym}
+
+% https://www.silbentrennung24.de/
+% https://www.hyphenation24.com/
+\hyphenation{Ethe-re-um}
+
+\newcommand\blfootnote[1]{%
+  \begingroup
+  \renewcommand\thefootnote{}\footnote{#1}%
+  \addtocounter{footnote}{-1}%
+  \endgroup
+}
+
+% Capitalization tool:
+% https://capitalizemytitle.com/style/Chicago/
+\title{The IMRaD Example of an \textsmaller{IARIA}-formatted Publication in Computer Science, Software Engineering, or Artificial Intelligence}
+
+\author{
+  \IEEEauthorblockN{
+    ~\\[-0.3ex]
+    Forename1 Surname1\IEEEauthorrefmark{1} and
+    Forename2 Surname2\IEEEauthorrefmark{2} and
+    Christoph P.\ Neumann\IEEEauthorrefmark{1}\,\orcidlink{0000-0002-5936-631X}
+    \\[0.3ex]~
+  }
+  \IEEEauthorblockA{\IEEEauthorrefmark{1}%
+    Department of Electrical Engineering, Media and Computer Science\\
+    Ostbayerische Technische Hochschule Amberg-Weiden, Amberg, Germany\\
+    e-mail: e-mail: {\tt$\lbrace$f1.surename1\,|\,c.neumann$\rbrace$@oth-aw.de}
+  }
+  \IEEEauthorblockA{\IEEEauthorrefmark{2}%
+    Department of ...\\
+    University, City, Germany\\
+    e-mail: {\tt f2.surename2@invalid.invalid}
+} }
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+This paper demonstrates an example of a publication in computer science, software engineering, or artificial intelligence.
+The example is intended for beginners, e.\,g., undergraduate students.
+It contains a basic outline template and usually fills it with dummy text, but some sections are describing the intent of the outline template and its sections.
+Graphic exclamation marks highlight important remarks.
+\end{abstract}
+
+% A list of IEEE Computer Society appoved keywords can be obtained at
+% http://www.computer.org/mc/keywords/keywords.htm
+\begin{IEEEkeywords}
+template; lorem ipsum.
+\end{IEEEkeywords}
+
+% IARIA Journal, only:
+%\blfootnote{Note: This paper is a revised and extended version of \cite{iariaConfPaper}}
+
+\{\,\faWarning{} The abstract does neither mention a thesis in which context a publication is written nor an institution or any other organizational aspects.
+It is a summary of the content of the paper, \eg, the objectives and architecture of a piece of software.
+Do NOT remove the abstract, this section is mandatory.
+Do NOT use special characters, symbols, or math in your title or abstract.
+Do NOT use references in the abstract, avoid abbreviations or acronyms.
+The abstract must look as one paragraph only.
+Ideally, end the abstract with one sentence stressing out the main output of the paper.\}
+
+\section{Introduction}
+
+The formatting is adopted both from \textsmaller{IEEE} \cite{ieee2018formattingrules} and \textsmaller{IARIA} \cite{iaria2014formattingrules} styles.
+The \texttt{iaria.cls} \LaTeX\ class is based on \textsmaller{IEEE}tran class \cite{ieee2015howto}.
+In addition, be aware of the \faWarning{} \textsmaller{IARIA} editorial rules \cite{iaria2009editorialrules} that provide a compact, online-available, and beginner-friendly set of further advices.
+
+\{\faWarning{} For beginners:
+Familiarize yourself with IMRaD \cite{elsevier-imrad}, an easy-to-explain, beginner-friendly, and thereby predominant structure for organizing research articles.\}
+
+It is recommended to use a grammar tool, e.\,g., the LanguageTool \cite{languagetool} browser plugin in combination with Overleaf \cite{overleaf}.
+%
+The \texttt{cs-techrep.cls} is intended for \faWarning{} \texttt{pdflatex} plus \texttt{biblatex}\;/\;\texttt{biber} as TeX stack.
+
+\lipsum[22]
+
+\{\faWarning{} Recommendation: Introduction must end with a paragraph describing the structure of the paper!\}
+The remainder of the paper is organized as follows:
+We first outline ... in Section~\ref{s:methods}.
+Next, we ... in Section~\ref{s:results}. 
+Subsequently, in Section~\ref{s:discussion} we ...
+Finally, we outline future work in Section~\ref{s:conclusionAndFutureWork} and conclude the paper with a discussion of our findings.
+
+\section{Methods \textbar{} Related Work} \label{s:methods}
+\lipsum[23]
+
+\section{Results} \label{s:results}
+\lipsum[24]
+
+\section{Discussion \textbar{} Evalution} \label{s:discussion}
+\lipsum[25]
+
+% Last section is IARIA-predefined (cf. https://www.iaria.org/editorialrules.html)
+\section{Conclusion and Future Work} \label{s:conclusionAndFutureWork}
+
+\{\faWarning{} Recommendation: Last section must be a conclusion and provides an outlook on future work.\}
+\lipsum[26]
+
+\section*{Acknowledgment}
+\anonymize[Omitted for double-blind review.]{The author thanks the funding agency and the colleagues who reviewed this paper.}
+
+\{\,\faWarning{} For beginners: you must NOT leave the bibliography blank. Add appropriate references to your related work.\}\\
+\{\,\faWarning{} Recommendation: bibliographic \textsmaller{@ONLINE} entries should have an \texttt{urldate} property as access date.\}
+
+% ======== References =========
+\begingroup
+\sloppy
+\printbibliography[notcategory=selfref]
+\endgroup 
+
+\end{document}
