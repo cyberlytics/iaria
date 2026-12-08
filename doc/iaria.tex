@@ -1,189 +1,277 @@
 \documentclass{ltxdoc}
 
-\CodelineNumbered
-\EnableCrossrefs
-\CodelineIndex
-\RecordChanges
-\GetFileInfo{iaria.cls}
+\usepackage{url}
+\AtBeginDocument{\hypersetup{hidelinks}}
 
 \parskip1.0ex
 \parindent0.0ex
 
 \begin{document}
 \title{\textsf{iaria}\\
-An Unofficial IARIA LaTeX Class}
-\author{Christoph P.\ Neumann \texttt{$<$cyberpetaneuron@gmail.com$>$}}
-\date{Version 0.11.0}
+  An Unofficial IARIA LaTeX Class}
+\author{Christoph P.\ Neumann\\
+  \href{mailto:cyberpetaneuron@gmail.com}{\texttt{cyberpetaneuron@gmail.com}}}
+\date{Version 0.11.0 (2026-12-08)}
 \maketitle
-\PrintChanges
 
 \begin{abstract}
-The \texttt{iaria}--class provides a convenient environment for writing IARIA scholary publications.
-This version also implements full IARIA specifications for citation style,
-which can only be templated for a specific technological combination like latex/pdflatex in combination with biblatex using a biber backend.
+  The \textsf{iaria} class provides a convenient environment for writing
+  IARIA scholarly publications. It implements the IARIA specification for the
+  citation style, which can only be achieved for one specific technology
+  stack: pdf\LaTeX{} together with \textsf{biblatex} and \textsf{biber}.
+  For other engines or bibliography processors use the sibling class
+  \textsf{iaria-lite}.
 \end{abstract}
+
+\tableofcontents
 
 \section{Installation}
 
-The \texttt{zip} or \texttt{tar.gz} file comes with a \texttt{iaria.ins}
-and a \texttt{iaria.dtx} file included which contains the \LaTeX\ stuff.
-
-To extract the class files call:
+The \texttt{zip} or \texttt{tar.gz} archive contains \texttt{iaria.ins} and
+\texttt{iaria.dtx}. To extract the class files run
 
 \begin{verbatim}
   $ latex iaria.ins
 \end{verbatim}
 
-This call will extract all \LaTeX\ specific files to the current
-directory. You can either use the files for a single
-cv project or you can integrate the files into your \TeX\ installation.
+This writes all \LaTeX-specific files into the current directory. You can
+either use them for a single paper project or integrate them into your
+\TeX\ installation.
 
-If you just want to use \textsf{iaria} for a single curriculum vitae
-project, the simplest way is just to copy the generated files to the
-folder of the project.
+For a single project, simply copy the generated files into the project
+folder.
 
-If you want to integrate \textsf{iaria} into  your \TeX\ installation,
-create a directory \texttt{tex/latex/iaria} beneath your \TeX\ installation
-(e.g.~beneath \texttt{/usr/share/texmf}) and copy all files from the
-current directory there. Now call:
+For a system-wide installation, create the directory \texttt{tex/latex/iaria}
+below your \TeX\ installation (for example below \texttt{/usr/share/texmf}),
+copy the files there, and refresh the file name database. With \TeX{} Live
+this is
 
 \begin{verbatim}
   $ mktexlsr
 \end{verbatim}
 
-to update the file--cache of \LaTeX.
+With MiKTeX run \texttt{initexmf --update-fndb} instead.
 
-Hint: The \textsf{iaria} distribution contains a sample docstrip configuration
-in \texttt{docstrip.cfg} via which files can be distributed
-automatically to their correct positions inside a \LaTeX\ installation.
-Feel free to adapt this file to your environment and afterwards call
-\texttt{latex iaria.ins} to install the package to its right place.
+Hint: the distribution contains a sample \textsf{docstrip} configuration in
+\texttt{docstrip.cfg} that distributes the files to their correct places
+inside a \TeX\ installation. Adapt it to your environment and rerun
+\texttt{latex iaria.ins} to install the package.
 
-\section{Templates}
+\section{Quick start}
 
-For a quick start the \textsf{iaria} distribution contains document
-templates.
-The templates can be found in the \texttt{iaria-example-ctan.zip} file.
+The CTAN package contains the archive \texttt{iaria-example-ctan.zip} with a
+complete, self-contained example. Unzip it and compile
+\texttt{iaria-example-ctan.tex} to see the class in action; the example also
+documents the required IARIA formatting decisions inline. Further examples
+(IMRaD structure, double-blind review, subfigure variants) are available in
+the source repository.
 
-Especially beginners should NOT start from scatch! Use the example file!
-The iaria package assumes that the latex user has former experience with IEEEtran!
-For example, the formatting of the author block is not documented here, please refer to the IEEEtran documentantion.
-For shared affiliations, there is a formatting option called ``alternate long format'', which you can find in the well-known IEEEtran\_HOWTO.pdf;
-it is also the superior option for IARIA papers with shared affiliations.
+A minimal document looks like this:
 
-BEWARE: If you are completely new to LaTeX, then do NOT use iaria class for your first LaTeX experiment, but please use the IARIA Word template.
-The same advice is true when you have no former IEEEtran experience and when you are not willing to acquire IEEEtran knowledge on your own.
+\begin{verbatim}
+  \documentclass[conference,flushend]{iaria}
+  \pdfoutput=1 % arXiv.org hint, keep it in the first five lines
 
-DISCLAIMER: Using this package still requires that you additionally MUST read the
-IARIA formatting guide (www.iaria.org/formatting.doc)
-as well as the IARIA editorial rules (www.iaria.org/editorialrules.html).
-Simply using this package does not relieve you of your responsibility!
-This applies to all aspects: IARIA style and LaTeX/BibTeX know how (like interfering packages) as well as IEEEtran implications (like conference mode, author block, shared affiliation, or cite compression).
-In case of doubt, you are required to understand the content of the iaria.cls file, because before this community-provided package you had to make all these adjustments yourself.
+  \addbibresource{references.bib}
 
-\section{Documentclass}
+  \title{A Title}
+  \author{%
+    \IEEEauthorblockN{Forename Surname}
+    \IEEEauthorblockA{Department of Computer Science\\
+      Example University\\
+      City, Country\\
+      \texttt{forename.surname@example.org}}}
 
-\DescribeMacro{documentclass iaria}
-This package provides the documentclass \texttt{iaria}. The documentclass
-supports the following options:
+  \begin{document}
+  \maketitle
+
+  \begin{abstract}
+  ...
+  \end{abstract}
+
+  \begin{IEEEkeywords}
+  IARIA, formatting, example
+  \end{IEEEkeywords}
+
+  \section{Introduction}
+  ...
+  \printbibliography
+  \end{document}
+\end{verbatim}
+
+Compile the document with
+
+\begin{verbatim}
+  $ pdflatex paper
+  $ biber paper
+  $ pdflatex paper
+  $ pdflatex paper
+\end{verbatim}
+
+The class assumes that you are familiar with \textsf{IEEEtran}. The
+formatting of the author block, for instance, is not documented here; refer
+to the \textsf{IEEEtran} documentation. For shared affiliations there is a
+formatting option called ``alternate long format''; it is described in the
+well-known \textsf{IEEEtran\_HOWTO.pdf} and is also the superior option for
+IARIA papers with shared affiliations.
+
+Do not start from scratch. If you are new to \LaTeX{}, do not use this class
+for your first \LaTeX{} experiment; use the IARIA Word template instead. The
+same advice applies if you have no \textsf{IEEEtran} experience and are not
+willing to acquire that knowledge on your own.
+
+Using this package does not relieve you of the obligation to read the IARIA
+formatting guide (\url{https://www.iaria.org/formatting.doc}) and the IARIA
+editorial rules (\url{https://www.iaria.org/editorialrules.html}). This
+applies to all aspects: IARIA style and \LaTeX/\textsf{BibTeX} know-how (for
+example, interfering packages) as well as \textsf{IEEEtran} implications
+(conference mode, author block, shared affiliation, or cite compression). In
+case of doubt you are required to understand the content of
+\texttt{iaria.cls}, because before this community-provided package you had to
+make all these adjustments yourself.
+
+\section{Class options}
+
+The class \texttt{iaria} supports the following options:
 
 \begin{itemize}
-\item |conference|   Passed to IEEEtran (i.\,a., it suppresses page numbers)
-\item |a4paper|      Passed to IEEEtran
-\item |subfig|       Loads subfig package with IARIA style settings
-\item |subcaption|   Loads subcaption package with IARIA style settings
-\item |flushend|     Activate flushend package (compatible with arXiv build process)
-\item |pbalance|     Activate pbalance package (incompatible with arXiv build process)
-\item |double-blind| Enable anonymous review\\
-      (aliases: |doubleblind|, |anonymous|)
+\item |conference|    Passed to \textsf{IEEEtran}; it suppresses page numbers.
+\item |a4paper|       Passed to \textsf{IEEEtran}.
+\item |subfig|        Loads \textsf{subfig} with IARIA style settings.
+\item |subcaption|    Loads \textsf{subcaption} with IARIA style settings.
+\item |flushend|      Activates \textsf{flushend} (compatible with the arXiv
+                      build process).
+\item |pbalance|      Activates \textsf{pbalance} (incompatible with the arXiv
+                      build process).
+\item |double-blind|  Enables anonymous review; aliases are |doubleblind|
+                      and |anonymous|.
+\item |onecolumn|     Accepted for compatibility and ignored.
 \end{itemize}
 
-BEWARE: Usually, you will/must provide IEEEtran option ``conference'' to the iaria package, both for IARIA conferences AND for IARIA journals! Because for IARIA, the formatting rules are the same for conferences and journals -- in contrast to IEEE. Its conference style is the base for IARIA formatting.
-The example file (see above) prominently applies this option.
+All other options are passed to \textsf{IEEEtran}. Usually you must provide
+the \textsf{IEEEtran} option \texttt{conference}, both for IARIA conferences
+and for IARIA journals: for IARIA the formatting rules are the same for
+conferences and journals, in contrast to IEEE, and its conference style is
+the base for IARIA formatting.
 
-A Remark about two-column document balancing on the last page:
-The flushend package is recommended, because it works within the arXiv automated build process.
-However, flushend has a major incampatibility with package lineno, which is, e.\,g., transitively loaded by package mindflow.
-Thus, in case when flushend does not have any effect, check whether one of your packages loads lineno.
-Usually you are stuck with your packages and, thus, will instead be forced to switch from flushend to pbalance.
-Please be aware that pbalance works great and has high compatibility, but unfortunately it will not have any effect within the arXiv automated build process.
-In case of both, a somehow needed lineno package and an intended arXiv upload, I recommend to do without two-column balancing on the last page and just to stay away from both flushend and pbalance, in order to ensure that your paper is layouted identically in IARIA submission and arXiv upload.
-I hope this remark proves helpful, it took me some nerve to find out.
+\subsection{Two-column balancing on the last page}
 
-There is also another important difference between flushend and pbalance: the handling of footnotes on the last page.
-Flushend provides a decent result, but the result of pbalance is incomprehensible.
-I strongly recommend avoiding footnotes on the last page.
-If you absolutely need footnotes on the last page, consider staying away from two-column balancing on the last page.
+\textsf{flushend} is recommended because it works within the arXiv automated
+build process. It has a major incompatibility with the \textsf{lineno}
+package, which is, for example, loaded transitively by \textsf{mindflow}. If
+\textsf{flushend} has no effect, check whether one of your packages loads
+\textsf{lineno}. In that case you will usually have to switch to
+\textsf{pbalance}. \textsf{pbalance} works well and is broadly compatible,
+but it has no effect within the arXiv automated build process.
 
-About subfigures:
-Both well-known packages subfig and subcaption can be used.
-However, they are not compatible with each other and we can either load one or the other.
-Both require dedicated style settings to be compatible with IARIA formatting rules.
-Thus, the document class provides options to load them for you with correct settings.
+If you need \textsf{lineno} and also intend to upload to arXiv, we recommend
+doing without two-column balancing on the last page and staying away from
+both \textsf{flushend} and \textsf{pbalance}. This ensures that the paper is
+laid out identically in the IARIA submission and in the arXiv upload.
 
-About anonymous review:
-The class option |double-blind| (aliases: |doubleblind| and |anonymous|)
-replaces the author block with an anonymous placeholder, suppresses
-thanks footnotes and running headers, and strips author-identifying
-PDF metadata. In the document body, use
-|\anonymize[replacement]{content}| to substitute sensitive content:
-in anonymous mode it prints the optional replacement (the default is
-``Omitted for double-blind review''), otherwise it prints the content.
-The same source therefore compiles to both the anonymous and the
-camera-ready version. Do not reintroduce identifying information
-through a manual author block when anonymous mode is enabled.
+The two packages also differ in how they handle footnotes on the last page.
+\textsf{flushend} produces a decent result, whereas the result of
+\textsf{pbalance} is hard to predict. Avoid footnotes on the last page; if
+you absolutely need them, consider doing without two-column balancing.
 
-The switch |\ifdoubleblind| is available for conditional content.
-Anonymization is not automatic for everything: bibliography entries, figures,
-URLs, self-citations, and acknowledgments remain the author's responsibility.
-Use |\anonymize| for such content or remove it from the anonymous version.
+\subsection{Subfigures}
 
-In order, to configure table/figure captions correctly for IARIA requirements, the package caption is used.
-There would be other options to achieve this, however, the babel package is disruptive to the table label -- using package caption provides stability to the label configuration against babel intervention.
-There are minor downsides of using caption package:
-it results in a warning about unknown document class that cannot be suppressed, and if you do not use any tables or figures, caption package also results in a warning about ``unused captionsetup'' that cannot be suppressed, either.
+Both \textsf{subfig} and \textsf{subcaption} can be used, but they are not
+compatible with each other and only one of them can be loaded. Both require
+dedicated style settings to comply with the IARIA formatting rules, so the
+class provides the |subfig| and |subcaption| options to load them with the
+correct settings.
 
-About cite compression:
-The class uses the biblatex citestyle |ieee-comp|, which produces
-IEEE-style cite compression such as ``[7]-[9]''.
-This style requires a reasonably recent TeX Live (2025 or newer) and,
-on Overleaf, the corresponding TeX Live compiler setting.
-If you must use an older installation, fall back to |numeric-comp|,
-which produces ``[7-9]''. Adjust the multicitedelim and
-multiciterangedelim settings accordingly; the result is usually still
-accepted, but it is not the exact IARIA form.
-The cite compression is activated for biblatex with option citestyle,
-which must be given at package load time, and is not supported later on
-by command ExecuteBibliographyOptions.
-In case of doubt, you might consider using the alternative package
-\texttt{iaria-lite}, which allows you to adjust your bibliography stack.
+\subsection{Captions}
+
+To configure table and figure captions correctly for the IARIA requirements,
+the class uses the \textsf{caption} package. Other approaches are possible,
+but the \textsf{babel} package interferes with the table label, and
+\textsf{caption} keeps the label configuration stable. There are minor
+downsides: \textsf{caption} emits a warning about the unknown document class,
+and if you do not use any tables or figures it also emits an ``unused
+captionsetup'' warning. Neither warning can be suppressed.
+
+\section{Double-blind review}
+
+The class option |double-blind| (aliases |doubleblind| and |anonymous|)
+replaces the author block with an anonymous placeholder, suppresses thanks
+footnotes and running headers, and strips author-identifying PDF metadata. In
+the document body, use |\anonymize[replacement]{content}| to substitute
+sensitive content: in anonymous mode it prints the optional replacement (the
+default is ``Omitted for double-blind review''), otherwise it prints the
+content. The same source therefore compiles to both the anonymous and the
+camera-ready version.
+
+Do not reintroduce identifying information through a manual author block when
+anonymous mode is enabled. The switch |\ifdoubleblind| is available for
+conditional content. Anonymization is not automatic for everything:
+bibliography entries, figures, URLs, self-citations, and acknowledgments
+remain the author's responsibility. Use |\anonymize| for such content or
+remove it from the anonymous version. The example
+\texttt{iaria-example-doubleblind} demonstrates this.
+
+\section{Citation style and bibliography}
+
+The class loads \textsf{biblatex} with the \textsf{biblatex-ieee} styles,
+\texttt{backend=biber}, and the citation style |ieee-comp|, which produces
+IEEE-style cite compression such as ``[7]-[9]''. Use |\addbibresource| in the
+preamble and |\printbibliography| in the document body.
+
+The style |ieee-comp| requires a reasonably recent \TeX{} Live (2025 or
+newer) and, on Overleaf, the corresponding \TeX{} Live compiler setting.
+If you must use an older installation, fall back to |numeric-comp|, which
+produces ``[7-9]''. In that case also set the delimiters explicitly, for
+example
+
+\begin{verbatim}
+  \renewcommand*{\multicitedelim}{][}
+  \renewcommand*{\multiciterangedelim}{]--[}
+\end{verbatim}
+
+The result is usually still accepted, but it is not the exact IARIA form.
+The cite compression is activated by the \textsf{biblatex} option
+\texttt{citestyle}, which must be given at package load time.
+Later changes with |\ExecuteBibliographyOptions| do not work.
+If you need a different bibliography stack, consider the alternative class
+\textsf{iaria-lite}.
 
 \section{Requirements}
 
-We instrument several other \LaTeX\ packages for different purposes,
-which must be available under your installation.
+The class loads the following packages; they must be available in your
+installation.
 
 \begin{itemize}
-\item IEEEtran
-\item biblatex
-\item biblatex-ieee
-\item caption
-\item etoolbox
-\item extdash
-\item floatrow
-\item flushend
-\item fontenc
-\item graphicx
-\item hyperref
-\item inputenc
-\item orcidlink
-\item pbalance
-\item subcaption
-\item subfig
-\item times
-\item url
-\item xcolor
-\item xpatch
+\item \textsf{IEEEtran}
+\item \textsf{biblatex} and \textsf{biblatex-ieee}
+\item \textsf{caption}
+\item \textsf{etoolbox}
+\item \textsf{extdash}
+\item \textsf{floatrow}
+\item \textsf{flushend} (only with the |flushend| option)
+\item \textsf{fontenc}
+\item \textsf{graphicx}
+\item \textsf{hyperref}
+\item \textsf{inputenc}
+\item \textsf{orcidlink}
+\item \textsf{pbalance} (only with the |pbalance| option)
+\item \textsf{subcaption} (only with the |subcaption| option)
+\item \textsf{subfig} (only with the |subfig| option)
+\item \textsf{times}
+\item \textsf{url}
+\item \textsf{xcolor}
+\item \textsf{xpatch}
 \end{itemize}
+
+\section{License, maintenance, and feedback}
+
+This work may be distributed and/or modified under the conditions of the
+\LaTeX{} Project Public License, version 1.3c or later. The maintenance
+status is ``maintained''. The full license text is part of the distribution
+(\texttt{LICENSE}) and is available at
+\url{https://www.latex-project.org/lppl.txt}.
+
+The source repository is \url{https://github.com/cyberlytics/iaria}; please
+report problems and suggestions there.
 
 \end{document}
