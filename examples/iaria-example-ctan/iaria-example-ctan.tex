@@ -1,5 +1,5 @@
 \PassOptionsToPackage{cmyk,table}{xcolor}
-\documentclass[conference,flushend]{iaria}
+\documentclass[conference,pbalance,anonymous]{iaria} % Optional: flushend or pbalance
 \pdfoutput=1 % pdflatex hint for arxiv.org (within first 5 lines)
 
 % BEWARE: iaria.cls requires this TeX stack: pdflatex/biblatex/biber!
@@ -149,6 +149,8 @@ It is recommended to use a grammar tool, e.\,g., the LanguageTool \cite{language
 The \texttt{iaria.cls} is compatible with \faWarning{} \texttt{pdflatex} plus \texttt{biblatex}\;/\;\texttt{biber} as TeX stack.
 (As alternative, there exists \texttt{iaria-lite.cls} for any other TeX stacks or if you prefer either \texttt{natbib} or legacy \texttt{bibtex} as your bib stack.)
 
+Testing multicitedelim \cite{iaria2014formattingrules,iaria2009editorialrules} and multiciterangedelim \cite{iaria2014formattingrules,ieee2018formattingrules,iaria2009editorialrules}.
+
 \lipsum[22]
 
 \{\faWarning{} \textsmaller{IARIA} editorial rules: Introduction must end with a paragraph describing the structure of the paper!\}
@@ -171,22 +173,18 @@ The remainder of the paper is organized as follows: In Section~II, …
 \{\,\faWarning{} \textsmaller{IARIA} formatting requires that  \textsmaller{@ONLINE} entries have an \texttt{urldate} property as access date.\}
 %
 %\vspace{\baselineskip}
-A selection of previous  \textsmaller{IARIA} publications of the CyberLytics lab
+Previous  \textsmaller{IARIA} publications of the CyberLytics lab
 %
-%
-%% INSTRUCTION: Remove the irrelevant ones and cite
-%% the ones that are actually related on technological
-%% level or that address the same domain.
-%% This listing is just as a stimulus:
 \cite{%
+StNe25kosmosisapproach,%
 StNe25kosmosisGraphConstruction,%
+StNe25kosmosisUseCase,%
 LeNe24goalHijackingLLMs,%
 LeNe24vocattllm,%
 PANP23seccloudfogai,%
 StNe23foodfresh}
 %
-%
-is included as reference and further example.
+are included as reference and further example.
 
 % ======== References =========
 \printbibliography

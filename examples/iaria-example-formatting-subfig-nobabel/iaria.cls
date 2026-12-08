@@ -1,4 +1,4 @@
-%# Copyright (c) 2023-2025 Christoph P. Neumann
+%# Copyright (c) 2023-2026 Christoph P. Neumann
 
 % !TeX spellcheck = en-US
 % LTeX: language=en-US
@@ -30,13 +30,14 @@
 
 \NeedsTeXFormat{LaTeX2e}
 
-\ProvidesClass{iaria}[2025/03/30 IARIA template v0.7]
+\ProvidesClass{iaria}[2026/11/17 IARIA template v0.10.0]
 
 % Define marker counter for options (counter are global in latex):
 \newcounter{iaria@subfigtracker}
 \newcounter{iaria@subcaptiontracker}
 \newcounter{iaria@pbalancetracker}
 \newcounter{iaria@flushendtracker}
+\newcounter{iaria@doubleblindtracker}
 
 % Declare options:
 
@@ -60,6 +61,14 @@
   \setcounter{iaria@flushendtracker}{1}
   \typeout{iaria class: flushend option is set.}
 }
+
+\DeclareOption{double-blind}{
+  \setcounter{iaria@doubleblindtracker}{1}
+  \typeout{iaria class: double-blind option is set.}
+}
+% synonymous:
+\DeclareOption{doubleblind}{\ExecuteOptions{double-blind}}
+\DeclareOption{anonymous}{\ExecuteOptions{double-blind}}
 
 % We'll pass any document class options along to the underlying class
 % (required IEEE options: conference! For IARIA purposes.)
@@ -103,10 +112,11 @@
 % later on by \ExecuteBibliographyOptions
 \RequirePackage[
   style=ieee,
-  citestyle=numeric-comp, % by default, activate cite compression
+  citestyle=ieee-comp, % by default, activate cite compression
   backend=biber
 ]{biblatex}
-% TODO: numeric-comp results in "[7-9]" but IARIA would prefer IEEE-style cite compression "[7]-[9]", which could be accomplished with ieee-comp instead of numeric-comp. However, ieee-comp is NOT available on overleaf :-(
+% TODO: numeric-comp results in "[7-9]" and ieee-comp in "[7]-[9]". IARIA requires IEEE-style cite compression, i.e., ieee-comp!
+% However, ieee-comp is relatively new! From the perspective of Overleaf, it is only available with Overlead TeXlive 2025 as compiler setting. If you need a lower texlive version, for whichever reason, downgrade to numeric-comp, and usually you will still get it accepted (but then, also use \multiciterangedelim, below)
 
 % Diferring from IEEE, IARIA requires 
 %   in bibliography: 6+ authors as first author et al.
@@ -118,7 +128,11 @@
   maxnames=5,
   minnames=1,
   maxcitenames=2,
-  mincitenames=1
+  mincitenames=1,
+  %%% IARIA requires format for "Accessed: " dates in YYYY-MM-DD
+  %urldate=iso8601, % DEPRECATED, use iso
+  urldate=iso, % iso requires also seconds=true
+  seconds=true
 }
 
 % Due to applied option defernumbers=true:
@@ -131,7 +145,9 @@
 
 % When using multiple citation keys in the same \cite command,
 % change IEEEtran "[1], [5], [7]" to IARIA-required "[1][5][7]":
-\renewcommand*{\multicitedelim}{}
+%\renewcommand*{\multicitedelim}{][} % for numeric-comp
+\renewcommand*{\multicitedelim}{}    % for ieee-comp
+%\renewcommand*{\multiciterangedelim}{]--[} % only required for numeric-comp, not for ieee-comp
 
 \renewcommand*{\bibfont}{\small}
 
@@ -280,6 +296,41 @@
   \typeout{iaria class: load flushend package.}
   \RequirePackage{flushend}
 \fi
+
+% ========================================================
+% Double-blind submission support:
+\newif\ifdoubleblind
+\ifnum\value{iaria@doubleblindtracker}=1
+  \doubleblindtrue
+  \makeatletter
+  % Replace author block with standardized anonymous placeholder
+  \renewcommand{\author}[1]{%
+    \gdef\@author{%
+      \IEEEauthorblockN{Anonymous Authors}%
+      \IEEEauthorblockA{\textit{Anonymous Affiliation}\\
+      Anonymous Location\\
+      Email: anonymous@example.com}%
+    }%
+  }
+  % Suppress thanks footnotes and running headers
+  \renewcommand{\thanks}[1]{}
+  \renewcommand{\markboth}[2]{}
+  % Strip PDF metadata
+  \AtBeginDocument{%
+    \hypersetup{%
+      pdfauthor={Anonymous},%
+      pdfsubject={},%
+      pdfkeywords={}%
+    }%
+  }
+  \makeatother
+  % Convenience macro for conditional anonymization in document body
+  \newcommand{\anonymize}[2][Omitted for double-blind review]{#1}
+\else
+  \doubleblindfalse
+  \newcommand{\anonymize}[2][Omitted for double-blind review]{#2}
+\fi
+% ========================================================
 
 % ========================================================
 % Packages with recommendation to load them last:
