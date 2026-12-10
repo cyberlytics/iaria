@@ -3,21 +3,18 @@
 % !TeX spellcheck = en-US
 % LTeX: language=en-US
 % !TeX encoding = utf8
-% !TeX program = pdflatex
-% !BIB program = biblatex / biber
+% !TeX program = pdflatex / xelatex / lualatex
+% !BIB program = biber (default) / bibtex (class option `bibtex`)
 
-% DISCLAIMER: Only for latex/pdflatex in combination with biblatex using a
-% biber backend. (And neither for XeLaTeX or LuaTeX nor for bibtex or natbib.)
-% Because to set the required bibliography configuration, the biblatex
-% package needs to be loaded.
-% I also need to adjust formatting of ONLINE entries, thus, I have to make
-% some assumptions to rely on. And inputenc must be loaded before biblatex.
-% Thus, inputenc, fontenc and biblatex with backend=biber are hard coded part
-% of this template.
-% I could remove these from the cls and make this part of the example.tex,
-% but then it would be less foolproof in my opinion.
-% I apologize for this opinionated design decission to anyone who is
-% jeopardised by it.
+% DISCLAIMER: The class is engine-agnostic and selects the font stack per
+% engine. The default bibliography stack is biblatex with the biber backend:
+% because the required IARIA bibliography configuration can only be expressed
+% when the biblatex package is loaded, biblatex/biber is hard-coded by default.
+% The `bibtex` class option disables biblatex so that classic BibTeX can be
+% used instead. In that mode the IARIA citation formatting is only a best
+% effort, because IEEEtran.bst then controls the reference layout.
+% The class is opinionated on purpose: the default configuration is the one
+% that reproduces the IARIA rules most faithfully.
 % 
 % I also had to decide whether to hardcode required usage of IEEEtran
 % "conference" option into my class. I decided against it.
@@ -30,7 +27,7 @@
 
 \NeedsTeXFormat{LaTeX2e}
 
-\ProvidesClass{iaria}[2026/12/08 IARIA template v0.11.0]
+\ProvidesClass{iaria}[2026/12/10 IARIA template v0.13.0]
 
 % Define marker counter for options (counter are global in latex):
 \newcounter{iaria@subfigtracker}
@@ -38,6 +35,11 @@
 \newcounter{iaria@pbalancetracker}
 \newcounter{iaria@flushendtracker}
 \newcounter{iaria@doubleblindtracker}
+
+% Bibliography backend. The class defaults to biblatex/biber. The `bibtex`
+% class option disables biblatex so that authors can use classic BibTeX.
+\newif\ifiariabiblatex
+\iariabiblatextrue
 
 % Declare options:
 
@@ -70,6 +72,12 @@
 \DeclareOption{doubleblind}{\ExecuteOptions{double-blind}}
 \DeclareOption{anonymous}{\ExecuteOptions{double-blind}}
 
+% Classic BibTeX mode (no biblatex/biber):
+\DeclareOption{bibtex}{%
+  \iariabiblatexfalse
+  \typeout{iaria class: bibtex option is set (biblatex/biber disabled).}
+}
+
 % We'll pass any document class options along to the underlying class
 % (required IEEE options: conference! For IARIA purposes.)
 \DeclareOption*{%
@@ -82,22 +90,59 @@
 % Instead of defining each and every little detail
 % required to create a new document class,
 % you can base your class on an existing document class.
+% IEEEtran hard-codes the Type 1 families ptm/phv/pcr and calls
+% \normalfont\selectfont while the class is loaded. Under the Unicode engines
+% the TU encoding has no shapes for those families, which produces four
+% harmless "Font shape `TU/ptm/...' undefined" warnings before any class code
+% can install the OpenType fonts. Filter exactly those load-time warnings and
+% discard the accumulated substitution marker; later genuine substitutions are
+% reported as usual.
+\RequirePackage{iftex}
+\ifPDFTeX\else
+  \RequirePackage{silence}
+  \WarningFilter{latexfont}{Font shape `TU/ptm/}
+  \WarningFilter{latexfont}{Font shape `TU/phv/}
+  \WarningFilter{latexfont}{Font shape `TU/pcr/}
+\fi
 \LoadClass{IEEEtran}
+\ifPDFTeX\else
+  \DeactivateWarningFilters
+  \makeatletter\let\@defaultsubs\relax\makeatother
+\fi
 
 % Now paste your code from the preamble here.
 % Replace \usepackage with \RequirePackage.
 % (The syntax for both commands is the same.)
 
-\RequirePackage{times} % Times New Roman
+% --------------------------------------------------
+% Font configuration: pdfTeX, XeTeX and LuaTeX
+% --------------------------------------------------
+% The IARIA look is based on Times (not CM/lmodern). All branches therefore
+% select a scalable Times-compatible family with extended glyph coverage and a
+% matching mathematical font. Because the text font is scalable, lmodern is no
+% longer required for microtype font expansion.
+\ifPDFTeX
+  % pdfTeX: Times-compatible Type 1 fonts.
+  \RequirePackage{tgtermes}
+  \RequirePackage{newtxmath}
 
-% inputenc must be loaded before biblatex
-\RequirePackage[utf8]{inputenc}
+  % inputenc must be loaded before biblatex
+  \RequirePackage[utf8]{inputenc}
 
-% https://tex.stackexchange.com/questions/664
-% /why-should-i-use-RequirePackaget1fontenc
-% Has to be loaded AFTER any font packages.
-% See https://tex.stackexchange.com/a/2869/9075.
-\RequirePackage[T1]{fontenc}
+  % https://tex.stackexchange.com/questions/664
+  % /why-should-i-use-RequirePackaget1fontenc
+  % Has to be loaded AFTER any font packages.
+  % See https://tex.stackexchange.com/a/2869/9075.
+  \RequirePackage[T1]{fontenc}
+\else
+  % XeTeX / LuaTeX: OpenType fonts.
+  \RequirePackage{fontspec}
+  \setmainfont{TeX Gyre Termes}[Ligatures=TeX]
+  \setsansfont{TeX Gyre Heros}[Ligatures=TeX]
+  \setmonofont{TeX Gyre Cursor}[Ligatures=NoCommon]
+  \RequirePackage{unicode-math}
+  \setmathfont{TeX Gyre Termes Math}
+\fi
 
 \RequirePackage{graphicx}
 \RequirePackage{xcolor}
@@ -107,6 +152,7 @@
 \RequirePackage{hyperref}
 \hypersetup{hidelinks,unicode}
 
+\ifiariabiblatex
 % For cite compression: activated by citestyle, which
 % must be given at package load time, and is NOT supported
 % later on by \ExecuteBibliographyOptions
@@ -193,6 +239,49 @@
   \setunit{\bibpagerefpunct}\newblock
   \usebibmacro{pageref}%
   \usebibmacro{finentry}}
+
+\else
+% --------------------------------------------------
+% Classic BibTeX mode (class option `bibtex`): no biblatex.
+% --------------------------------------------------
+% Use \bibliographystyle{IEEEtran} and \bibliography{...} in the document.
+% The IARIA citation formatting is only a best effort in this mode: the
+% reference layout, online-entry punctuation, access dates, name truncation
+% and citation delimiters are controlled by IEEEtran.bst and the IEEEtran
+% bibliography environment, not by this class.
+%
+% The biblatex-only commands must not be (pre)defined here: a document may
+% load biblatex itself, and biblatex refuses to define commands that already
+% exist. In particular, the iaria-lite wrapper loads this class in `bibtex`
+% mode and leaves the bibliography stack entirely to the author. Helpful
+% errors are therefore installed at \begin{document} and only when biblatex
+% has not been loaded by then, so they never block a document-supplied
+% bibliography package.
+% NOTE: Keep a local \makeatletter context around the hook so the
+% @-containing tests are tokenized as control sequences even when this class
+% is loaded through the iaria-lite wrapper.
+\makeatletter
+\AtBeginDocument{%
+  \@ifpackageloaded{biblatex}{}{%
+    \providecommand{\addbibresource}[1]{%
+      \ClassError{iaria}%
+        {The \string\addbibresource\space command requires the default biblatex/biber backend}%
+        {Remove the `bibtex' class option, load biblatex yourself, or use \string\bibliography\space instead.}%
+    }%
+    \providecommand{\printbibliography}[1][]{%
+      \ClassError{iaria}%
+        {The \string\printbibliography\space command requires the default biblatex/biber backend}%
+        {Remove the `bibtex' class option, load biblatex yourself, or use \string\bibliography\space instead.}%
+    }%
+    \providecommand{\ExecuteBibliographyOptions}[1]{%
+      \ClassError{iaria}%
+        {The \string\ExecuteBibliographyOptions\space command requires the default biblatex/biber backend}%
+        {Remove the `bibtex' class option, load biblatex yourself, or configure IEEEtran.bst with \string\bibliographystyle.}%
+    }%
+  }%
+}
+\makeatother
+\fi
 
 \makeatletter
 % Diferring from IEEE, IARIA requires non-abbreviated references:

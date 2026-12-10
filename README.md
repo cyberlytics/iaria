@@ -9,8 +9,16 @@ This package contains templates for the creation of documents for IARIA publicat
 The class option `double-blind` (aliases: `doubleblind`, `anonymous`) produces an anonymous review version and provides `\anonymize` for inline redaction.
 
 
-DISCLAIMER: This class is neither for XeLaTeX or LuaTeX nor for legacy bibtex or natbib.
-For these have a look at [CTAN](https://ctan.org/) package [IARIA-lite](https://ctan.org/pkg/iaria-lite).
+The class is engine-agnostic and supports pdfLaTeX, XeLaTeX, and LuaLaTeX. The
+default bibliography stack is `biblatex` with the `biber` backend, because the
+IARIA citation rules can only be expressed in full when `biblatex` is
+configured at load time. The class option `bibtex` disables that stack and
+allows classic BibTeX (`IEEEtran.bst`) as a best-effort alternative; the exact
+IARIA citation formatting is then controlled by the `.bst` file. For a
+bibliography-neutral wrapper that keeps the same layout and leaves the
+bibliography stack to the document, see [CTAN](https://ctan.org/) package
+[IARIA-lite](https://ctan.org/pkg/iaria-lite); it loads this class in `bibtex`
+mode and therefore requires it.
 
 If you just want to extend your LaTeX installation please download the [IARIA package from CTAN](https://ctan.org/pkg/iaria) and follow the installation instructions.
 

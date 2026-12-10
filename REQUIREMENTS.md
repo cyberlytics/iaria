@@ -5,7 +5,7 @@
 | Document | `REQUIREMENTS.md` |
 | Project | `IARIA_template/iaria` |
 | Status | Initial baseline |
-| Last updated | 2026-12-08 |
+| Last updated | 2026-12-10 |
 | Companion document | [ARCHITECTURE.md](ARCHITECTURE.md) |
 
 > This document describes the **problem space**: what the package must achieve and why.
@@ -43,7 +43,7 @@ The `iaria` package exists to make the compliant result the default: an author w
 - Official endorsement by IARIA.
 - Editorial quality, scientific content, or language correctness of manuscripts.
 - The IARIA Word template and other non-LaTeX authoring paths.
-- Toolchains and bibliography workflows other than the one supported by this package; those users are served by `iaria-lite`.
+- Toolchains and bibliography workflows other than the ones supported by this package; those users are served by `iaria-lite`.
 - Conversion of existing documents into the class.
 
 ## 4. Functional requirements
@@ -71,6 +71,9 @@ The package must implement the IARIA citation style, not merely the IEEE style.
 - Online references separate author and title with the punctuation required by IARIA, not with the IEEE punctuation.
 - Access dates are rendered in the IARIA date form.
 - The reference list uses the IARIA-required font size and numbering behavior.
+- The exact IARIA citation form is provided by the default bibliography
+  configuration. Classic BibTeX is offered as a documented best-effort
+  fallback whose deviations are stated to the author.
 
 ### FR-03 — Author-name handling (M)
 
@@ -94,6 +97,7 @@ The class must correct the IEEE defaults wherever IARIA specifies a different re
 - Table captions appear above tables, are centred, use the uppercase table label, and use the IARIA label separator and text style.
 - Figure captions appear below figures, are centred, and use the required label separator and text style.
 - Subfigure labels use the IARIA-required parenthesised form.
+- Text and mathematics use a scalable, Times-compatible typeface with extended glyph coverage and a matching mathematical typeface, so that special characters do not fall back to an unrelated font.
 
 ### FR-05 — Subfigure support (S)
 
@@ -146,7 +150,8 @@ The package must ship working examples that demonstrate correct use.
 - A minimal working example exists.
 - A complete, submission-like example exists.
 - Examples cover shared affiliations and the optional subfigure and balancing features.
-- Every shipped example compiles without errors using the supported toolchain.
+- Examples cover the supported engines and both supported bibliography backends.
+- Every shipped example compiles without errors using its documented toolchain.
 
 ### FR-10 — User documentation (M)
 
@@ -169,6 +174,17 @@ The project must produce an archive that satisfies CTAN packaging expectations.
 - The archive installs cleanly with the documented installation procedure.
 - The archive does not contain build caches or transient compiler output.
 
+### FR-12 — Engine portability (M)
+
+The class must produce a conforming document under pdfLaTeX, XeLaTeX, and LuaLaTeX.
+
+**Acceptance criteria**
+
+- The same document source compiles with all three engines.
+- Text and mathematics use a Times-compatible family under every engine.
+- Engine-specific encoding and font setup is handled by the class, not by the author.
+- The default bibliography backend works under all three engines.
+
 ## 5. Non-functional requirements
 
 ### NFR-01 — Publisher conformance (M)
@@ -189,7 +205,7 @@ Documentation must be complete enough for an author with IEEE-style experience t
 
 ### NFR-05 — Maintainability and consistency (M)
 
-Shared layout behavior must remain consistent with `iaria-lite` and `cs-techrep`. Intentional divergence must be documented in the architecture.
+Shared layout behavior must remain consistent with `cs-techrep`. This class is also the layout source for the `iaria-lite` wrapper, so its layout must stay suitable for bibliography-neutral use. Intentional divergence must be documented in the architecture.
 
 ### NFR-06 — Backward compatibility (S)
 
@@ -212,7 +228,7 @@ The PDF should keep working hyperlinks, meaningful document metadata, and select
 | ID | Constraint |
 | :--- | :--- |
 | C-01 | The official IARIA formatting guide and editorial rules are authoritative. Where this package and those documents disagree, the IARIA documents win. |
-| C-02 | Citation conformance is promised only for the toolchain exercised by the reference examples. Other engines and bibliography workflows are explicitly out of scope and are served by `iaria-lite`. |
+| C-02 | Exact IARIA citation conformance is promised for the default bibliography configuration. The classic BibTeX mode is a documented best-effort fallback, and its formatting deviations must be stated. Other bibliography workflows are served by `iaria-lite`. |
 | C-03 | Only the two-column IARIA layout is supported. One-column output is not a supported mode. |
 | C-04 | The package is distributed through CTAN and must follow CTAN's metadata, licensing, and archive conventions. |
 | C-05 | The package must be maintained in step with its sibling projects; a change to shared behavior is incomplete until the siblings are assessed. |
@@ -222,7 +238,7 @@ The PDF should keep working hyperlinks, meaningful document metadata, and select
 
 - IARIA conferences and journals share the same base formatting, so one class can serve both.
 - Anonymous review is offered as a convenience; not every IARIA venue requires it.
-- The supported toolchain is expected to remain available on current TeX Live and on common hosted authoring platforms. The preferred citation style requires TeX Live 2025 or newer; older installations use the documented fallback.
+- The supported engines and bibliography stacks are expected to remain available on current TeX Live and on common hosted authoring platforms. The preferred citation style requires TeX Live 2025 or newer; older installations use the documented fallback.
 - Version reporting across the class, README, documentation, and example copies is kept consistent.
 
 ## 8. Verification approach
@@ -230,7 +246,9 @@ The PDF should keep working hyperlinks, meaningful document metadata, and select
 | Check | Applies to |
 | :--- | :--- |
 | Compile every shipped example and confirm zero errors. | FR-01, FR-09, NFR-02 |
-| Inspect the log for unresolved references, missing glyphs, and package warnings. | FR-01, NFR-02 |
+| Compile the engine × backend example matrix (pdfLaTeX, XeLaTeX, LuaLaTeX with biber and BibTeX). | FR-09, FR-12, NFR-02 |
+| Inspect the log for unresolved references, missing glyphs, and package warnings. | FR-01, FR-04, NFR-02 |
+| Inspect the embedded fonts of a reference PDF and confirm the Times-compatible text and math families for every engine. | FR-04, FR-12, NFR-09 |
 | Compare a reference document against the IARIA formatting checklist. | FR-02, FR-03, FR-04, NFR-01 |
 | Compile the same source in anonymous and normal mode and diff the identifying content. | FR-07 |
 | Build the distribution archive and install it into a clean TeX tree. | FR-11, NFR-07, NFR-08 |
@@ -242,7 +260,7 @@ The PDF should keep working hyperlinks, meaningful document metadata, and select
 | :--- | :--- |
 | FR-01, FR-08 | Class component; class options and pass-through |
 | FR-02, FR-03 | Bibliography subsystem |
-| FR-04 | IEEE-deviation layer; caption and float subsystem |
+| FR-04, FR-12 | IEEE-deviation layer; caption and float subsystem; engine-dependent font configuration |
 | FR-05, FR-06 | Optional feature loading |
 | FR-07 | Anonymous-review subsystem |
 | FR-09 | Examples component |

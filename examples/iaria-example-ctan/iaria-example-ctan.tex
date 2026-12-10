@@ -1,15 +1,18 @@
 \PassOptionsToPackage{cmyk,table}{xcolor}
 \documentclass[conference,pbalance,anonymous]{iaria} % Optional: flushend or pbalance
-\pdfoutput=1 % pdflatex hint for arxiv.org (within first 5 lines)
+\ifdefined\pdfoutput\pdfoutput=1\fi % pdflatex hint for arxiv.org (within first 5 lines)
 
-% BEWARE: iaria.cls requires this TeX stack: pdflatex/biblatex/biber!
-% (In case of other TeX stacks, please use iaria-lite.cls)
+% BEWARE: iaria.cls defaults to biblatex/biber, because that stack reproduces
+% the IARIA citation rules most faithfully. The class itself is engine-agnostic
+% and works with pdflatex, xelatex, and lualatex. The class option `bibtex`
+% disables biblatex and enables classic BibTeX as a best-effort alternative.
+% (For a fully open bibliography stack, please use iaria-lite.cls.)
 
 % !TeX spellcheck = en-US
 % LTeX: language=en-US
 % !TeX encoding = utf8
-% !TeX program = pdflatex
-% !BIB program = biblatex / biber
+% !TeX program = pdflatex / xelatex / lualatex
+% !BIB program = biber (default) / bibtex (class option `bibtex`)
 
 % en-US  = [english]/[american]/[USenglish] <DEFAULT>
 \usepackage[babel=true,english=american]{csquotes}
@@ -146,8 +149,10 @@ The \textsmaller{IARIA} formatting rules \cite{iaria2014formattingrules} are ado
 In addition, be aware of the supplementary \faWarning{} \textsmaller{IARIA} editorial rules \cite{iaria2009editorialrules} that provide a beginner-friendly set of further advices.
 It is recommended to use a grammar tool, e.\,g., the LanguageTool \cite{languagetool} browser plugin in combination with Overleaf \cite{overleaf}.
 
-The \texttt{iaria.cls} is compatible with \faWarning{} \texttt{pdflatex} plus \texttt{biblatex}\;/\;\texttt{biber} as TeX stack.
-(As alternative, there exists \texttt{iaria-lite.cls} for any other TeX stacks or if you prefer either \texttt{natbib} or legacy \texttt{bibtex} as your bib stack.)
+The \texttt{iaria.cls} is engine-agnostic and works with pdf\LaTeX{}, Xe\LaTeX{}, and Lua\LaTeX{}.
+Its default bibliography stack is \texttt{biblatex}\;/\;\texttt{biber}, because that stack reproduces the IARIA citation rules most faithfully.
+The class option \texttt{bibtex} disables \texttt{biblatex} and enables classic BibTeX as a documented best-effort alternative.
+(For a fully open bibliography stack, there exists \texttt{iaria-lite.cls}.)
 
 Testing multicitedelim \cite{iaria2014formattingrules,iaria2009editorialrules} and multiciterangedelim \cite{iaria2014formattingrules,ieee2018formattingrules,iaria2009editorialrules}.
 
@@ -176,6 +181,7 @@ The remainder of the paper is organized as follows: In Section~II, …
 Previous  \textsmaller{IARIA} publications of the CyberLytics lab
 %
 \cite{%
+ZiPN26multicloud,%
 StNe25kosmosisapproach,%
 StNe25kosmosisGraphConstruction,%
 StNe25kosmosisUseCase,%

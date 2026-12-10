@@ -1,0 +1,196 @@
+% !TeX spellcheck = en-US
+% LTeX: language=en-US
+% !TeX encoding = utf8
+% !TeX program = xelatex
+% !BIB program = biber
+
+% This example uses the default bibliography stack of the class, biblatex with
+% the biber backend. The class predefines the IARIA bibliography configuration.
+% The class is engine-agnostic; this project is built with XeLaTeX.
+% Bibliography resources are registered with \addbibresource and printed with
+% \printbibliography at the end of the body.
+
+\documentclass[conference,flushend]{iaria} % Letter Size (8.5" x 11")
+
+% en-US  = [english]/[american]/[USenglish] <DEFAULT>
+\usepackage[babel=true,english=american]{csquotes}
+\usepackage[english]{babel} % en-US
+\usepackage[alwaysadjust]{paralist}
+\usepackage{relsize}     % i.a., \textsmaller{...}
+\usepackage{fontawesome} % i.a., \faWarning{}
+\usepackage{lipsum}      % for blindtext
+\usepackage{amsmath}
+\usepackage[capitalise,nameinlink,noabbrev]{cleveref}
+\usepackage{stfloats}    % floats in a twocolumn document with [t] and/or [b]
+\fnbelowfloat            % Put footnotes below floats
+\usepackage[nolist]{acronym}
+\usepackage{xurl}        % allow URL breaks at any alphanumerical character
+
+% OPTIONAL: recommended settings to prevent some overfull and underfull hboxes
+\tolerance 1414
+\hbadness 1414
+\vbadness=\maxdimen
+\emergencystretch 1.5em
+
+% ======================================================================
+% EDIT THIS:
+
+\begin{filecontents}[overwrite]{embedded.bib}
+@online{ieee2015howto,
+  author = {Michael Shell},
+  title = {How to Use the {IEEEtran} {\LaTeX} Class},
+  url = {http://mirrors.ctan.org/macros/latex/contrib/IEEEtran/IEEEtran_HOWTO.pdf},
+  year = {2015},
+  urldate = {2025-03-10}
+}
+@online{ieee2018formattingrules,
+  author = {{IEEE}},
+  title = {Conference Template and Formatting Specifications},
+  url = {https://www.ieee.org/content/dam/ieee-org/ieee/web/org/conferences/Conference-template-A4.doc},
+  year = {2018},
+  urldate = {2025-03-10}
+}
+@online{iaria2014formattingrules,
+  author = {{IARIA}},
+  title = {Formatting Rules},
+  url = {http://www.iaria.org/formatting.doc},
+  year = {2014},
+  urldate = {2025-03-10}
+}
+@online{iaria2009editorialrules,
+  _author = {Cosmin Dini},
+  author = {{IARIA}},
+  title = {Editorial Rules},
+  url = {https://www.iaria.org/editorialrules.html},
+  year = {2009},
+  urldate = {2025-03-10}
+}
+@online{languagetool,
+  author = {{LanguageTooler GmbH}},
+  title  = {{LangueTool}},
+  url    = {https://languagetool.org/overleaf},
+  urldate={2025-03-10}
+}
+@online{overleaf,
+  author = {{Digital Science UK Limited}},
+  title  = {{Overleaf}},
+  url    = {https://www.overleaf.com},
+  urldate={2025-03-10}
+}
+@online{elsevier-imrad,
+  author = {Angel Borja},
+  title  = {11 steps to structuring a science paper editors will take seriously},
+  url    = {https://www.elsevier.com/connect/11-steps-to-structuring-a-science-paper-editors-will-take-seriously},
+  year   = 2011,
+  urldate={2025-03-10}
+}
+@online{wiki:techrep,
+  author = {{Wikipedia}},
+  title  = {Technical report},
+  url    = {https://en.wikipedia.org/wiki/Technical_report},
+  urldate={2025-03-10}
+}
+\end{filecontents}
+
+\addbibresource{embedded.bib}    % its content is declared above, embedded within this tex-file
+\addbibresource{cpn_all_all.bib} % includes all previous CyberLytics@OTH-AW technical reports
+\addbibresource{cpn_supervised_all.bib}
+
+\begin{acronym}
+\acro{ai}[AI]{Artificial Intelligence}
+\acro{llm}[LLM]{Large Language Model}
+\end{acronym}
+
+% https://www.silbentrennung24.de/
+% https://www.hyphenation24.com/
+\hyphenation{Ethe-re-um}
+
+% Capitalization tool:
+% https://capitalizemytitle.com/style/Chicago/
+\title{The {IMRaD} Example of an {IARIA} Publication (Xe\LaTeX{} + BibLaTeX/Biber)}
+
+\author{
+  \IEEEauthorblockN{Christoph P.\ Neumann\,\orcidlink{0000-0002-5936-631X}}
+  \IEEEauthorblockA{%
+    Department of Electrical Engineering, Media, and Computer Science\\
+    Ostbayerische Technische Hochschule Amberg-Weiden\\
+    Amberg, Germany\\
+    % Diferring from IEEE ("Email"), IARIA requires "e-mail":
+    e-mail: \texttt{c.neumann@oth-aw.de}
+  }
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+This paper demonstrates an example of a publication in computer science, software engineering, or artificial intelligence.
+The example is intended for beginners, e.\,g., undergraduate students.
+It contains a basic outline template and usually fills it with dummy text, but some sections describe the intent of the outline template and its sections.
+Graphic exclamation marks highlight important remarks.
+This particular example is built with Xe\LaTeX{} and biblatex/biber.
+\end{abstract}
+
+% A list of IEEE Computer Society appoved keywords can be obtained at
+% http://www.computer.org/mc/keywords/keywords.htm
+\begin{IEEEkeywords}
+template; lorem ipsum.
+\end{IEEEkeywords}
+
+\{\,\faWarning{} The abstract does neither mention a thesis in which context a publication is written nor an institution or any other organizational aspects.
+It is a summary of the content of the paper, e.\,g., the objectives and architecture of a piece of software.
+Do NOT remove the abstract, this section is mandatory.
+Do NOT use special characters, symbols, or math in your title or abstract.
+Do NOT use references in the abstract, avoid abbreviations or acronyms.
+The abstract must look as one paragraph only.
+Ideally, end the abstract with one sentence stressing out the main output of the paper.\}
+
+\section{Introduction}\label{s:introduction}
+
+The formatting is adopted both from \textsmaller{IEEE} \cite{ieee2018formattingrules,iaria2014formattingrules} and \textsmaller{IARIA} styles.
+The \texttt{iaria.cls} \LaTeX\ class is based on \textsmaller{IEEE}tran class \cite{ieee2015howto}.
+In addition, be aware of the \faWarning{} \textsmaller{IARIA} editorial rules \cite{iaria2009editorialrules} that provide a compact, online-available, and beginner-friendly set of further advices.
+
+\{\faWarning{} For beginners:
+Familiarize yourself with IMRaD \cite{elsevier-imrad}, an easy-to-explain, beginner-friendly, and thereby predominant structure for organizing research articles.
+Additionally, ensure you have a solid understanding of technical reports as a form of scientific literature, at minimum, as outlined on Wikipedia \cite{wiki:techrep}.\}
+
+It is recommended to use a grammar tool, e.\,g., the LanguageTool \cite{languagetool} browser plugin in combination with Overleaf \cite{overleaf}.
+%
+The \texttt{iaria.cls} is engine-agnostic and works with pdf\LaTeX{}, Xe\LaTeX{}, and Lua\LaTeX{}.
+This example uses the default biblatex stack with the biber backend.
+
+\lipsum[22]
+
+\{\faWarning{} Recommendation: Introduction must end with a paragraph describing the structure of the paper!\}
+The remainder of the paper is organized as follows:
+We first outline the method in \cref{s:methods}.
+Next, we present the results in \cref{s:results}.
+Subsequently, we discuss the findings in \cref{s:discussion}.
+Finally, we outline future work and conclude in \cref{s:conclusion}.
+
+\section{Methods \textbar{} Related Work}\label{s:methods}
+\lipsum[23]
+
+\section{Results}\label{s:results}
+\lipsum[24]
+
+\section{Discussion \textbar{} Evaluation}\label{s:discussion}
+\lipsum[25]
+
+% Last section is IARIA-predefined (cf. https://www.iaria.org/editorialrules.html)
+\section{Conclusion and Future Work}\label{s:conclusion}
+\{\faWarning{} Recommendation: Last section must be a conclusion and provides an outlook on future work.\}
+\lipsum[26]
+
+\{\,\faWarning{} For beginners: you must NOT leave the bibliography blank. Add appropriate references to your related work.\}\\
+\{\,\faWarning{} Recommendation: bibliographic \textsmaller{@ONLINE} entries should have an \texttt{urldate} property as access date.\}
+
+% ======== References =========
+\begingroup
+\sloppy
+\printbibliography
+\endgroup
+
+\end{document}

@@ -11,16 +11,19 @@
   An Unofficial IARIA LaTeX Class}
 \author{Christoph P.\ Neumann\\
   \href{mailto:cyberpetaneuron@gmail.com}{\texttt{cyberpetaneuron@gmail.com}}}
-\date{Version 0.11.0 (2026-12-08)}
+\date{Version 0.13.0 (2026-12-10)}
 \maketitle
 
 \begin{abstract}
   The \textsf{iaria} class provides a convenient environment for writing
-  IARIA scholarly publications. It implements the IARIA specification for the
-  citation style, which can only be achieved for one specific technology
-  stack: pdf\LaTeX{} together with \textsf{biblatex} and \textsf{biber}.
-  For other engines or bibliography processors use the sibling class
-  \textsf{iaria-lite}.
+  IARIA scholarly publications. It is engine-agnostic and works with
+  pdf\LaTeX{}, Xe\LaTeX{}, and Lua\LaTeX. The default bibliography stack is
+  \textsf{biblatex} with \textsf{biber}, because the IARIA citation
+  specification can only be implemented in full when \textsf{biblatex} is
+  configured at load time. The class option |bibtex| disables that stack and
+  allows classic BibTeX as a best-effort alternative. For a fully
+  bibliography-processor-agnostic class with the same layout, use the sibling
+  class \textsf{iaria-lite}.
 \end{abstract}
 
 \tableofcontents
@@ -63,14 +66,14 @@ The CTAN package contains the archive \texttt{iaria-example-ctan.zip} with a
 complete, self-contained example. Unzip it and compile
 \texttt{iaria-example-ctan.tex} to see the class in action; the example also
 documents the required IARIA formatting decisions inline. Further examples
-(IMRaD structure, double-blind review, subfigure variants) are available in
-the source repository.
+(IMRaD structure, double-blind review, subfigure variants, and the
+engine/backend matrix) are available in the source repository.
 
 A minimal document looks like this:
 
 \begin{verbatim}
   \documentclass[conference,flushend]{iaria}
-  \pdfoutput=1 % arXiv.org hint, keep it in the first five lines
+  \ifdefined\pdfoutput\pdfoutput=1\fi % arXiv hint (first five lines)
 
   \addbibresource{references.bib}
 
@@ -99,14 +102,29 @@ A minimal document looks like this:
   \end{document}
 \end{verbatim}
 
-Compile the document with
+Compile the document with one of the supported engines. The default
+bibliography stack uses \textsf{biber}:
 
 \begin{verbatim}
-  $ pdflatex paper
+  $ pdflatex paper   # or xelatex paper, or lualatex paper
   $ biber paper
   $ pdflatex paper
   $ pdflatex paper
 \end{verbatim}
+
+With the class option |bibtex| the document uses classic BibTeX instead:
+
+\begin{verbatim}
+  $ \documentclass[conference,flushend,bibtex]{iaria}
+  ...
+  $ pdflatex paper   # or xelatex paper, or lualatex paper
+  $ bibtex paper
+  $ pdflatex paper
+  $ pdflatex paper
+\end{verbatim}
+
+In that mode use |\bibliographystyle{IEEEtran}| and |\bibliography{...}|
+instead of |\addbibresource| and |\printbibliography|.
 
 The class assumes that you are familiar with \textsf{IEEEtran}. The
 formatting of the author block, for instance, is not documented here; refer
@@ -145,6 +163,8 @@ The class \texttt{iaria} supports the following options:
                       build process).
 \item |double-blind|  Enables anonymous review; aliases are |doubleblind|
                       and |anonymous|.
+\item |bibtex|        Disables the default \textsf{biblatex}/\textsf{biber}
+                      stack and enables classic BibTeX.
 \item |onecolumn|     Accepted for compatibility and ignored.
 \end{itemize}
 
@@ -213,10 +233,11 @@ remove it from the anonymous version. The example
 
 \section{Citation style and bibliography}
 
-The class loads \textsf{biblatex} with the \textsf{biblatex-ieee} styles,
-\texttt{backend=biber}, and the citation style |ieee-comp|, which produces
-IEEE-style cite compression such as ``[7]-[9]''. Use |\addbibresource| in the
-preamble and |\printbibliography| in the document body.
+By default, the class loads \textsf{biblatex} with the
+\textsf{biblatex-ieee} styles, \texttt{backend=biber}, and the citation style
+|ieee-comp|, which produces IEEE-style cite compression such as ``[7]-[9]''.
+Use |\addbibresource| in the preamble and |\printbibliography| in the document
+body.
 
 The style |ieee-comp| requires a reasonably recent \TeX{} Live (2025 or
 newer) and, on Overleaf, the corresponding \TeX{} Live compiler setting.
@@ -233,8 +254,35 @@ The result is usually still accepted, but it is not the exact IARIA form.
 The cite compression is activated by the \textsf{biblatex} option
 \texttt{citestyle}, which must be given at package load time.
 Later changes with |\ExecuteBibliographyOptions| do not work.
-If you need a different bibliography stack, consider the alternative class
-\textsf{iaria-lite}.
+
+\subsection{Classic BibTeX mode}
+
+The class option |bibtex| disables \textsf{biblatex} completely. The document
+then uses the standard \LaTeX{} interface:
+
+\begin{verbatim}
+  \bibliographystyle{IEEEtran}
+  \bibliography{references}
+\end{verbatim}
+
+The mode does not predefine the \textsf{biblatex}-only commands. If a document
+loads and configures \textsf{biblatex} itself, its |\addbibresource|,
+|\printbibliography|, and |\ExecuteBibliographyOptions| remain usable: the
+helpful misuse errors are installed only at the beginning of the document and
+only when \textsf{biblatex} has not been loaded. This is what allows the
+\textsf{iaria-lite} wrapper to load this class in |bibtex| mode while a document
+supplies its own \textsf{biblatex} stack.
+
+This mode is a best-effort alternative, not a full implementation of the IARIA
+citation style. \textsf{IEEEtran.bst} and the \textsf{IEEEtran} bibliography
+environment control the reference layout, so the following IARIA specifics are
+\emph{not} reproduced exactly: the punctuation between author and title in
+online entries, the form of access dates, the author-name truncation rule, the
+citation delimiters, and cite compression. Use the default
+\textsf{biblatex}/\textsf{biber} stack when exact citation conformance
+matters. For a class name that leaves the bibliography processor entirely to
+the author, use \textsf{iaria-lite}; it is a thin wrapper that loads this class
+in |bibtex| mode.
 
 \section{Requirements}
 
@@ -243,25 +291,44 @@ installation.
 
 \begin{itemize}
 \item \textsf{IEEEtran}
-\item \textsf{biblatex} and \textsf{biblatex-ieee}
+\item \textsf{iftex}
+\item \textsf{biblatex} and \textsf{biblatex-ieee} (default, unless the
+      |bibtex| option is set)
 \item \textsf{caption}
 \item \textsf{etoolbox}
 \item \textsf{extdash}
 \item \textsf{floatrow}
 \item \textsf{flushend} (only with the |flushend| option)
-\item \textsf{fontenc}
+\item \textsf{fontenc} (pdf\LaTeX{} only)
+\item \textsf{fontspec} (Xe\LaTeX{} and Lua\LaTeX{} only)
 \item \textsf{graphicx}
 \item \textsf{hyperref}
-\item \textsf{inputenc}
+\item \textsf{inputenc} (pdf\LaTeX{} only)
+\item \textsf{newtxmath} (pdf\LaTeX{} only)
 \item \textsf{orcidlink}
 \item \textsf{pbalance} (only with the |pbalance| option)
+\item \textsf{silence} (Xe\LaTeX{} and Lua\LaTeX{} only)
 \item \textsf{subcaption} (only with the |subcaption| option)
 \item \textsf{subfig} (only with the |subfig| option)
-\item \textsf{times}
+\item \textsf{tgtermes} (pdf\LaTeX{} only)
+\item \textsf{unicode-math} (Xe\LaTeX{} and Lua\LaTeX{} only)
 \item \textsf{url}
 \item \textsf{xcolor}
 \item \textsf{xpatch}
 \end{itemize}
+
+The class selects scalable, Times-compatible fonts. With pdf\LaTeX{} it uses
+TeX Gyre Termes (\textsf{tgtermes}) for text and \textsf{newtxmath} for
+mathematics. With Xe\LaTeX{} and Lua\LaTeX{} it selects the OpenType
+equivalents through \textsf{fontspec} and \textsf{unicode-math}: TeX Gyre
+Termes for text, TeX Gyre Heros for sans serif, TeX Gyre Cursor for
+monospace, and TeX Gyre Termes Math for mathematics. Because the text
+font is scalable, \textsf{lmodern} is not required for \textsf{microtype} font
+expansion.
+
+If your installation reports missing font maps for these families, refresh the
+font map database once (MiKTeX: \texttt{initexmf --mkmaps}; TeX~Live:
+\texttt{updmap-sys}).
 
 \section{License, maintenance, and feedback}
 
